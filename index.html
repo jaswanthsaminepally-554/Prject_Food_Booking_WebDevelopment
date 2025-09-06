@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieHub - Order Your Favorite Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>🍽️ FoodieHub</h2>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="menu">Menu</a></li>
+                        <li><a href="#" class="nav-link" data-page="admin">Admin</a></li>
+                        <li>
+                            <button class="cart-btn" id="cartBtn">
+                                🛒 Cart <span class="cart-count" id="cartCount">0</span>
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Homepage -->
+        <section class="page active" id="homePage">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title animate-fade-in">Delicious Food Delivered to Your Door</h1>
+                    <p class="hero-subtitle animate-fade-in">Order from the best restaurants in your area</p>
+                    <div class="search-container animate-fade-in">
+                        <input type="text" class="search-input" placeholder="Search for restaurants or dishes..." id="heroSearch">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Restaurants -->
+            <section class="featured-restaurants">
+                <div class="container">
+                    <h2 class="section-title">Featured Restaurants</h2>
+                    <div class="restaurants-grid" id="restaurantsGrid">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Food Categories -->
+            <section class="food-categories">
+                <div class="container">
+                    <h2 class="section-title">Browse Categories</h2>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Menu Page -->
+        <section class="page" id="menuPage">
+            <div class="container">
+                <div class="menu-header">
+                    <h1>Our Menu</h1>
+                    <div class="menu-filters">
+                        <button class="filter-btn active" data-filter="all">All Items</button>
+                        <button class="filter-btn" data-filter="popular">Popular</button>
+                        <button class="filter-btn" data-filter="Pizza">Pizza</button>
+                        <button class="filter-btn" data-filter="Burgers">Burgers</button>
+                        <button class="filter-btn" data-filter="Pasta">Pasta</button>
+                        <button class="filter-btn" data-filter="Desserts">Desserts</button>
+                    </div>
+                </div>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Page -->
+        <section class="page" id="bookingPage">
+            <div class="container">
+                <div class="booking-container">
+                    <div class="booking-progress">
+                        <div class="progress-step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Contact Info</span>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Delivery</span>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">Payment</span>
+                        </div>
+                    </div>
+
+                    <form class="booking-form" id="bookingForm">
+                        <!-- Step 1: Contact Information -->
+                        <div class="form-step active" data-step="1">
+                            <h3>Contact Information</h3>
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" name="name" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" name="phone" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <button type="button" class="btn btn--primary step-btn" data-next="2">Next Step</button>
+                        </div>
+
+                        <!-- Step 2: Delivery Address -->
+                        <div class="form-step" data-step="2">
+                            <h3>Delivery Address</h3>
+                            <div class="form-group">
+                                <label class="form-label">Street Address *</label>
+                                <input type="text" class="form-control" name="street" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City *</label>
+                                <input type="text" class="form-control" name="city" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ZIP Code *</label>
+                                <input type="text" class="form-control" name="zipCode" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn--outline step-btn" data-prev="1">Previous</button>
+                                <button type="button" class="btn btn--primary step-btn" data-next="3">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Payment Method -->
+                        <div class="form-step" data-step="3">
+                            <h3>Payment Method</h3>
+                            <div class="payment-methods">
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" value="card" id="card" checked>
+                                    <label for="card">💳 Credit Card</label>
+                                </div>
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" value="cash" id="cash">
+                                    <label for="cash">💵 Cash on Delivery</label>
+                                </div>
+                                <div class="payment-option">
+                                    <input type="radio" name="payment" value="paypal" id="paypal">
+                                    <label for="paypal">📱 PayPal</label>
+                                </div>
+                            </div>
+                            <div class="order-summary">
+                                <h4>Order Summary</h4>
+                                <div class="order-items" id="orderItems">
+                                    <!-- Dynamic content -->
+                                </div>
+                                <div class="order-total">
+                                    <strong>Total: $<span id="orderTotal">0.00</span></strong>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn--outline step-btn" data-prev="2">Previous</button>
+                                <button type="submit" class="btn btn--primary">Place Order</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section class="page" id="adminPage">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <span class="stat-number" id="totalOrders">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Revenue</h3>
+                        <span class="stat-number">$<span id="totalRevenue">0.00</span></span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Orders</h3>
+                        <span class="stat-number" id="activeOrders">0</span>
+                    </div>
+                </div>
+                <div class="orders-section">
+                    <h2>Orders Management</h2>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Confirmation -->
+        <section class="page" id="confirmationPage">
+            <div class="container">
+                <div class="confirmation-content">
+                    <div class="success-icon">✅</div>
+                    <h1>Order Confirmed!</h1>
+                    <p>Thank you for your order. We'll start preparing your food right away!</p>
+                    <div class="order-details" id="confirmationDetails">
+                        <!-- Dynamic content -->
+                    </div>
+                    <button class="btn btn--primary" onclick="showPage('home')">Order More</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Dynamic content -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="btn btn--primary btn--full-width" id="proceedToBooking">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Order Details Modal -->
+    <div class="modal hidden" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Details</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <select class="form-control order-status-select" id="statusSelect">
+                    <option value="pending">Pending</option>
+                    <option value="preparing">Preparing</option>
+                    <option value="ready">Ready</option>
+                    <option value="delivered">Delivered</option>
+                </select>
+                <button class="btn btn--primary" id="updateStatus">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
